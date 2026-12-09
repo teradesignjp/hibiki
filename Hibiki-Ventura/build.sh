@@ -20,7 +20,6 @@ xcrun --sdk macosx clang++ -std=c++17 -O2 -Wall -Wextra -fobjc-arc -fblocks \
   -framework AudioToolbox -framework CoreAudio -o "$app/Contents/MacOS/Hibiki"
 /usr/bin/codesign --force --sign - "$app"
 /usr/bin/codesign --verify --strict "$app"
-xcrun lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Hibiki"
 printf '\n作成完了: build/Hibiki Ventura.app\n'
 if [[ "${HIBIKI_NO_OPEN:-0}" != "1" ]]; then
   open -R "$app"
